@@ -17,7 +17,7 @@ def add_image_tokens_to_prompt(prefix_prompt, bos_token, image_seq_len, image_to
     #       ref to HF implementation: https://github.com/huggingface/transformers/blob/7f79a97399bb52aad8460e1da2f36577d5dccfed/src/transformers/models/paligemma/processing_paligemma.py#L55-L73
     return f"{image_token * image_seq_len}{bos_token}{prefix_prompt}\n"
 
-
+# This will make the image pixel value in range of 0-1 than 0-255
 def rescale(
     image: np.ndarray, scale: float, dtype: np.dtype = np.float32
 ) -> np.ndarray:
